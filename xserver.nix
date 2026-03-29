@@ -27,7 +27,7 @@ let
     gimp
 
     # autocutsel
-    clipit
+    # clipit
 
     # zathura
     # fbreader
@@ -37,7 +37,6 @@ let
     xorg.xev
     xorg.xhost
 
-    glibc
     xorg.libXinerama
     xorg.libXcursor
     xorg.libXrandr
@@ -45,17 +44,10 @@ let
     xorg.libX11
     libGL
     libpng
-    libpng12
 
     wireshark-cli
 
-    # elegant-sddm
     sddm-astronaut
-
-#    ( callPackage ./xserver/dungeondraft/default.nix { } )
-#    ( writeShellScriptBin "dungeondraft-offload" "nvidia-offload dungeondraft" )
-#    ( callPackage ./xserver/wonderdraft/default.nix { } )
-#    ( writeShellScriptBin "wonderdraft-offload" "nvidia-offload wonderdraft" )
   ];
 
   fonts = with pkgs; [
@@ -117,19 +109,12 @@ in
 
 
     displayManager = {
-      defaultSession = "none+xmonad";
-      autoLogin = {
-        enable = false;
-        user = "ix";
-      };
       sddm = {
         enable = true;
         autoNumlock = true;
-        theme = "Elegant";
-        # extraPackages = [ pkgs.elegant-sddm ];
-        extraPackages = [ pkgs.sddm-astronaut];
+        theme = "sddm-astronaut-theme";
+        extraPackages = [ pkgs.sddm-astronaut ];
       };
-
     };
   };
 

@@ -16,11 +16,8 @@ let
     mosh
     autossh
     acpi
-    #proxychains
     httpie
     iptables
-    w3m
-    lynx
     ncurses
     sshfs-fuse
     wget
@@ -30,16 +27,11 @@ let
     unzip
     zip
 
-    nettools
-    wirelesstools
-    vpnc
     linuxConsoleTools
     gnumake
     binutils-unwrapped
     psmisc
     lm_sensors
-    # kexectools
-    figlet
     tcpdump
     strace
     traceroute
@@ -54,17 +46,9 @@ let
     ghc
     zlib
 
-    # nodejs-14_x
-
-    mtools
-    cdrkit
-    syslinux
-    qemu
     pciutils
     clinfo
     patchelf
-
-    # texlive.combined.scheme-full
 
     vscode.fhs
 

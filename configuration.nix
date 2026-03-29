@@ -8,20 +8,20 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./multi-glibc-locale-paths.nix
+
               (import ./packages.nix {}                                 )
               (import ./users.nix { wheel = { ix = "ix"; };
                                     users = { guest = "guest"; }; }     )
-              # (import ./countries/germany.nix {}                        )
               (import ./boot/efi.nix          {}                        )
               (import ./framework.nix         {}                        )
               (import ./xserver.nix           {}                        )
               (import ./xmonad.nix            {}                        )
-              (import ./gpu.nix               { kind = "no"; }     )
               (import ./networking.nix        { ssh = true;
                                                 name = "hedron"; }      )
               (import ./work/geosurge.nix     {}                        )
     ];
+
+  boot.kernelPackages = pkgs.linuxPackages_6_12_hardened;
 
   services.automatic-timezoned.enable = true;
 
@@ -53,10 +53,6 @@
   };
 
   programs.direnv.enable = true;
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-  services.printing.drivers = [ pkgs.brlaser pkgs.brgenml1lpr pkgs.brgenml1cupswrapper ];
 
   services.blueman.enable = true;
 
