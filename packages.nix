@@ -1,7 +1,5 @@
-{ ... }:
 { pkgs, ... }:
-# List packages installed in system profile. To search by name, run:
-# $ nix search wget
+
 let
   install = with pkgs; [
     gitFull
@@ -51,9 +49,7 @@ let
     patchelf
 
     vscode.fhs
-
   ];
 in {
-
   environment.systemPackages = install;
 }

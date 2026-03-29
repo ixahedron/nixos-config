@@ -1,24 +1,12 @@
-{ ... } :
-{ pkgs, ... } :
+{ pkgs, ... }:
 
 let
   packages = with pkgs; [
-    #vscode.fhs
     code-cursor-fhs
     claude-code
   ];
-
 in
-
-
 {
-
-  # for GEOSurge development work
-  # virtualisation.docker.enable = true;
-
-  # virtualisation.virtualbox.host.enable = true;
-  # users.extraGroups.vboxusers.members = [ "ix" ];
-
   environment.systemPackages = packages;
 
   # Postgres
@@ -41,5 +29,4 @@ in
       superuser_map      /^(.*)$   \1
     '';
   };
-
 }

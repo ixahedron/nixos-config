@@ -1,13 +1,13 @@
-{ kbLayout ? "lv,de,ru", kbOptions ? "grp:caps_toggle", ... }:
 { pkgs, ... }:
 
 let
+  kbLayout = "lv,de,ru";
+  kbOptions = "grp:caps_toggle";
 
   utils = with pkgs; [
     firefox
     chromium
     discord
-    # tdesktop
 
     pavucontrol
 
@@ -22,16 +22,8 @@ let
     dmenu
 
     feh
-    # blender
     inkscape
     gimp
-
-    # autocutsel
-    # clipit
-
-    # zathura
-    # fbreader
-    # calibre
 
     xclip
     xorg.xev
@@ -42,8 +34,6 @@ let
     xorg.libXrandr
     xorg.libXi
     xorg.libX11
-    libGL
-    libpng
 
     wireshark-cli
 
@@ -70,29 +60,26 @@ let
     comic-neue
   ];
 
-#  additionalKeybinds = pkgs.writeText "xkb-layout" ''
-#    keycode 223 = at
-#  '';
-
 in
 {
-  imports = [ ./xserver/unfree.nix ];
   services = {
     xserver = {
       enable = true;
       displayManager.sessionCommands =
-        # "${pkgs.xorg.xsetroot}/bin/xsetroot -solid black; ${pkgs.xorg.xmodmap}/bin/xmodmap ${additionalKeybinds}";
         "${pkgs.xorg.xsetroot}/bin/xsetroot -solid black";
 
       xkb = {
         layout = kbLayout;
         options = kbOptions;
-        };
+      };
+
+      windowManager.xmonad = {
+        enable = true;
+        enableContribAndExtras = true;
+      };
     };
 
-    libinput = {
-      enable = true;
-    };
+    libinput.enable = true;
 
     logind.settings.Login = {
       HandlePowerKey = "hibernate";
@@ -107,14 +94,11 @@ in
       criticalPowerAction = "Hibernate";
     };
 
-
-    displayManager = {
-      sddm = {
-        enable = true;
-        autoNumlock = true;
-        theme = "sddm-astronaut-theme";
-        extraPackages = [ pkgs.sddm-astronaut ];
-      };
+    displayManager.sddm = {
+      enable = true;
+      autoNumlock = true;
+      theme = "sddm-astronaut-theme";
+      extraPackages = [ pkgs.sddm-astronaut ];
     };
   };
 

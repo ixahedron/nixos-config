@@ -1,9 +1,8 @@
-{ name, fw ? false, ssh ? false, sshPorts ? [22], ... }:
 { ... }:
 {
   networking.networkmanager.enable = true;
-  networking.hostName = name;
-  networking.firewall.enable = fw;
-  services.openssh.enable = ssh;
-  services.openssh.ports = sshPorts;
+  networking.hostName = "hedron";
+  networking.firewall.enable = false;
+  services.openssh.enable = true;
+  services.openssh.ports = [ 22 ];
 }
