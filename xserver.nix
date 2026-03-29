@@ -26,14 +26,14 @@ let
     gimp
 
     xclip
-    xorg.xev
-    xorg.xhost
+    xev
+    xhost
 
-    xorg.libXinerama
-    xorg.libXcursor
-    xorg.libXrandr
-    xorg.libXi
-    xorg.libX11
+    libxinerama
+    libxcursor
+    libxrandr
+    libxi
+    libx11
 
     wireshark-cli
 
@@ -66,7 +66,7 @@ in
     xserver = {
       enable = true;
       displayManager.sessionCommands =
-        "${pkgs.xorg.xsetroot}/bin/xsetroot -solid black";
+        "${pkgs.xsetroot}/bin/xsetroot -solid black";
 
       xkb = {
         layout = kbLayout;
