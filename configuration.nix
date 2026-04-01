@@ -12,7 +12,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  boot.kernelPackages = pkgs.linuxPackages_6_12_hardened;
+  boot.kernelPackages = pkgs.linuxPackages_6_12;
 
   # systemd-boot
   boot.loader.systemd-boot.enable = true;

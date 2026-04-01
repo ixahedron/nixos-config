@@ -25,6 +25,7 @@ let
     inkscape
     gimp
 
+    autocutsel
     xclip
     xev
     xhost
@@ -65,8 +66,11 @@ in
   services = {
     xserver = {
       enable = true;
-      displayManager.sessionCommands =
-        "${pkgs.xsetroot}/bin/xsetroot -solid black";
+      displayManager.sessionCommands = ''
+        ${pkgs.xsetroot}/bin/xsetroot -solid black
+        ${pkgs.autocutsel}/bin/autocutsel -fork
+        ${pkgs.autocutsel}/bin/autocutsel -selection PRIMARY -fork
+      '';
 
       xkb = {
         layout = kbLayout;
