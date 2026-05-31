@@ -5,7 +5,8 @@
     ./hardware-configuration.nix
     ./packages.nix
     ./framework.nix
-    ./xserver.nix
+    # ./xserver.nix
+    ./wayland.nix
     ./networking.nix
     ./work/geosurge.nix
   ];
@@ -13,6 +14,7 @@
   nixpkgs.config.allowUnfree = true;
 
   boot.kernelPackages = pkgs.linuxPackages_6_12;
+  boot.kernelModules = [ "kvm-amd" "amd64_edac" ];
 
   # systemd-boot
   boot.loader.systemd-boot.enable = true;

@@ -20,6 +20,7 @@ let
     sshfs-fuse
     wget
     curl
+    jq
 
     unrar
     unzip

@@ -8,6 +8,7 @@ let
     firefox
     chromium
     discord
+    signal-desktop
 
     pavucontrol
 
@@ -35,8 +36,6 @@ let
     libxrandr
     libxi
     libx11
-
-    wireshark-cli
 
     sddm-astronaut
   ];

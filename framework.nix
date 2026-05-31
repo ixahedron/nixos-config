@@ -6,6 +6,9 @@
 
   services.fwupd.enable = true;
 
+  # Fingerprint reader (power button).
+  services.fprintd.enable = true;
+
   environment.systemPackages = with pkgs; [
     brightnessctl
   ];
