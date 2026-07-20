@@ -45,7 +45,7 @@ let
     noto-fonts-cjk-sans
     noto-fonts-color-emoji
 
-    cantarell-fonts
+    #cantarell-fonts
     corefonts
     dejavu_fonts
     dina-font

@@ -4,6 +4,51 @@ let
   kbLayout = "lv,de,ru";
   kbOptions = "grp:caps_toggle";
 
+  # A fuzzel config used ONLY by the screencast picker. The user's launcher
+  # config (~/.config/fuzzel) rebinds Enter to execute-input (return the typed
+  # text) and disables execute, which is perfect for a command launcher but
+  # means Enter never accepts the highlighted row. For a picker we need the
+  # opposite, so we load these bindings via --config instead (fuzzel's --config
+  # replaces the default file, so the launcher config is left untouched).
+  fuzzelChooserCfg = pkgs.writeText "fuzzel-chooser.ini" ''
+    [main]
+    font=DejaVu Sans Mono:size=12
+    lines=12
+    width=60
+    horizontal-pad=12
+    vertical-pad=8
+
+    [colors]
+    background=0a0406ff
+    text=8f8f89ff
+    match=cd8b00ff
+    selection=cd8b00ff
+    selection-text=000000ff
+    selection-match=000000ff
+    border=cd8b00ff
+
+    [border]
+    width=1
+    radius=0
+
+    [key-bindings]
+    execute=Return KP_Enter
+    execute-input=none
+  '';
+
+  # Screencast source picker for xdg-desktop-portal-wlr. Lists every screen and
+  # every open window; whole screen is pre-selected so Enter shares the screen,
+  # while typing/arrowing picks a single window. writeShellApplication bakes the
+  # tools onto PATH (the portal runs the chooser with a stripped PATH) and runs
+  # shellcheck on the script at build time. See wlr-screen-chooser.sh.
+  screenShareChooser = pkgs.writeShellApplication {
+    name = "wlr-screen-chooser";
+    runtimeInputs = with pkgs; [ sway jq fuzzel lswt ];
+    text = ''
+      export FUZZEL_CHOOSER_CONFIG="${fuzzelChooserCfg}"
+    '' + builtins.readFile ./wlr-screen-chooser.sh;
+  };
+
   utils = with pkgs; [
     firefox
     chromium
@@ -26,6 +71,8 @@ let
     wev
     grim
     slurp
+    lswt          # list Wayland toplevels (used by the screencast window picker)
+    wayland-utils # wayland-info, for debugging portal/protocol issues
     swappy
     swaylock-effects
     swayidle
@@ -45,7 +92,7 @@ let
     noto-fonts-cjk-sans
     noto-fonts-color-emoji
 
-    cantarell-fonts
+    #cantarell-fonts
     corefonts
     dejavu_fonts
     dina-font
@@ -83,7 +130,20 @@ in
   # Screen sharing & file pickers under Wayland.
   xdg.portal = {
     enable = true;
-    wlr.enable = true;
+    wlr = {
+      enable = true;
+      # Screen-share source picker. Without this, xdg-desktop-portal-wlr falls
+      # back to launching a menu program (wofi/rofi/fuzzel/…) to choose an
+      # output, but under the portal's own systemd service none are on PATH, so
+      # the chooser fails and the portal returns "no output found" -- screen
+      # sharing silently breaks. Point it at our own chooser instead (absolute
+      # store path, so PATH doesn't matter): a fuzzel menu of every screen and
+      # window, whole screen pre-selected. See screenShareChooser / the .sh.
+      settings.screencast = {
+        chooser_type = "simple";
+        chooser_cmd = "${screenShareChooser}/bin/wlr-screen-chooser";
+      };
+    };
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
 
