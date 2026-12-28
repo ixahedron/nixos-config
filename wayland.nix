@@ -49,6 +49,18 @@ let
     '' + builtins.readFile ./wlr-screen-chooser.sh;
   };
 
+  # Persistent notification log: mako on-notify -> notify-log, read back with notifs.
+  notifyLog = pkgs.writeShellApplication {
+    name = "notify-log";
+    runtimeInputs = with pkgs; [ mako jq util-linux coreutils ];
+    text = builtins.readFile ./notify-log.sh;
+  };
+  notifs = pkgs.writeShellApplication {
+    name = "notifs";
+    runtimeInputs = with pkgs; [ jq less coreutils ];
+    text = builtins.readFile ./notifs.sh;
+  };
+
   utils = with pkgs; [
     firefox
     chromium
@@ -78,6 +90,8 @@ let
     swayidle
     swaybg
     mako
+    notifyLog
+    notifs
     playerctl
 
     imv

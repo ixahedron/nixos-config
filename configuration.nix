@@ -23,12 +23,12 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.luks.devices.nixos = {
     device = "/dev/disk/by-uuid/e4af8a8b-dec9-45f0-862d-7bc1ecce07f9";
-    preLVM = true;
   };
 
   services.automatic-timezoned.enable = true;
 
   i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocales = [ "en_GB.UTF-8/UTF-8" ];
   console = {
     font = "LatArCyrHeb-16";
     useXkbConfig = true;
