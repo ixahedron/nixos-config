@@ -1,6 +1,10 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -8,9 +12,10 @@
   };
 
   # Every directory under hosts/ is one machine, named by its hostname.
-  outputs = { self, nixpkgs, nix-index-database }: {
+  outputs = { self, nixpkgs, nixos-hardware, nix-index-database }: {
     nixosConfigurations = builtins.mapAttrs
       (host: _: nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit nixos-hardware; };
         modules = [
           ./configuration.nix
           ./hosts/${host}
