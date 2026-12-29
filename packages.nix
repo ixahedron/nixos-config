@@ -50,6 +50,7 @@ let
     patchelf
 
     vscode.fhs
+    claude-code
   ];
 in {
   environment.systemPackages = install;

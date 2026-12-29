@@ -6,7 +6,6 @@
     # ./xserver.nix
     ./wayland.nix
     ./networking.nix
-    ./work/geosurge.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
