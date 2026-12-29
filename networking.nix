@@ -1,7 +1,6 @@
 { ... }:
 {
   networking.networkmanager.enable = true;
-  networking.hostName = "hedron";
   networking.firewall.enable = false;
   networking.nameservers = [ "8.8.8.8" ];
   services.openssh.enable = true;

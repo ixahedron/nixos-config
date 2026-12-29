@@ -2,9 +2,7 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
     ./packages.nix
-    ./framework.nix
     # ./xserver.nix
     ./wayland.nix
     ./networking.nix
@@ -14,16 +12,12 @@
   nixpkgs.config.allowUnfree = true;
 
   boot.kernelPackages = pkgs.linuxPackages_6_12;
-  boot.kernelModules = [ "kvm-amd" "amd64_edac" ];
 
   # systemd-boot
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.graceful = true;
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.initrd.luks.devices.nixos = {
-    device = "/dev/disk/by-uuid/e4af8a8b-dec9-45f0-862d-7bc1ecce07f9";
-  };
 
   services.automatic-timezoned.enable = true;
 
@@ -83,6 +77,8 @@
   };
 
   programs.command-not-found.enable = true;
+  # Flake nixpkgs ships no programs.sqlite; the channel's copy MUST stay.
+  programs.command-not-found.dbPath = "/nix/var/nix/profiles/per-user/root/channels/nixos/programs.sqlite";
 
   # system.autoUpgrade.enable = true;
 
