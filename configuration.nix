@@ -76,10 +76,6 @@
     };
   };
 
-  programs.command-not-found.enable = true;
-  # Flake nixpkgs ships no programs.sqlite; the channel's copy MUST stay.
-  programs.command-not-found.dbPath = "/nix/var/nix/profiles/per-user/root/channels/nixos/programs.sqlite";
-
   # system.autoUpgrade.enable = true;
 
   # Copy the NixOS configuration file and link it from the resulting system

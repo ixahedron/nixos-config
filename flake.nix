@@ -1,14 +1,23 @@
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
   # Every directory under hosts/ is one machine, named by its hostname.
-  outputs = { self, nixpkgs }: {
+  outputs = { self, nixpkgs, nix-index-database }: {
     nixosConfigurations = builtins.mapAttrs
       (host: _: nixpkgs.lib.nixosSystem {
         modules = [
           ./configuration.nix
           ./hosts/${host}
+          # nix-index with a prebuilt database replaces command-not-found.
+          nix-index-database.nixosModules.nix-index
           {
+            programs.nix-index-database.comma.enable = true;
             # nix-shell, nix run and <nixpkgs> MUST resolve to the system's pinned nixpkgs.
             nix.registry.nixpkgs.flake = nixpkgs;
             nix.nixPath = [ "nixpkgs=${nixpkgs}" ];
