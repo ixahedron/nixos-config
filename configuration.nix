@@ -51,7 +51,7 @@
   users.users = {
     ix = {
       isNormalUser = true;
-      extraGroups = [ "wheel" "video" "audio" "disk" "networkmanager" ];
+      extraGroups = [ "wheel" "video" "audio" "disk" "networkmanager" "dialout" ];
     };
     guest = {
       isNormalUser = true;
